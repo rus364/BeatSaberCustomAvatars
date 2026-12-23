@@ -1,4 +1,4 @@
-﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
 //  Copyright © 2018-2026  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
@@ -29,9 +29,9 @@ namespace CustomAvatar.Utilities
 
         private readonly SettingsManager _settingsManager;
         private readonly SettingsApplicatorSO _settingsApplicator;
-        private readonly IVRPlatformHelper _vrPlatformHelper;
+        private readonly IXRSystemState _vrPlatformHelper;
 
-        protected BeatSaberUtilities(SettingsManager settingsManager, SettingsApplicatorSO settingsApplicator, IVRPlatformHelper vrPlatformHelper)
+        protected BeatSaberUtilities(SettingsManager settingsManager, SettingsApplicatorSO settingsApplicator, IXRSystemState vrPlatformHelper)
         {
             _settingsManager = settingsManager;
             _settingsApplicator = settingsApplicator;
@@ -54,24 +54,14 @@ namespace CustomAvatar.Utilities
         {
             _settingsApplicator.roomTransformOffsetDidUpdateEvent += OnRoomTransformOffsetUpdated;
 
-            _vrPlatformHelper.inputFocusWasCapturedEvent += OnFocusWasChanged;
-            _vrPlatformHelper.inputFocusWasReleasedEvent += OnFocusWasChanged;
-            _vrPlatformHelper.vrFocusWasCapturedEvent += OnFocusWasChanged;
-            _vrPlatformHelper.vrFocusWasReleasedEvent += OnFocusWasChanged;
-            _vrPlatformHelper.controllersDidChangeReferenceEvent += OnControllersChanged;
-            _vrPlatformHelper.controllersDidDisconnectEvent += OnControllersChanged;
+            _vrPlatformHelper.AddListener(OnXREvent, new[] { XRSystemEventType.InputFocusAcquired, XRSystemEventType.InputFocusLost, XRSystemEventType.VRFocusLost, XRSystemEventType.VRFocusAcquired, XRSystemEventType.ControllersDidChangeReference, XRSystemEventType.ControllersDidDisconnect });
         }
 
         public void Dispose()
         {
             _settingsApplicator.roomTransformOffsetDidUpdateEvent -= OnRoomTransformOffsetUpdated;
 
-            _vrPlatformHelper.inputFocusWasCapturedEvent -= OnFocusWasChanged;
-            _vrPlatformHelper.inputFocusWasReleasedEvent -= OnFocusWasChanged;
-            _vrPlatformHelper.vrFocusWasCapturedEvent -= OnFocusWasChanged;
-            _vrPlatformHelper.vrFocusWasReleasedEvent -= OnFocusWasChanged;
-            _vrPlatformHelper.controllersDidChangeReferenceEvent -= OnControllersChanged;
-            _vrPlatformHelper.controllersDidDisconnectEvent -= OnControllersChanged;
+            _vrPlatformHelper.RemoveListener(OnXREvent);
         }
 
         private void OnRoomTransformOffsetUpdated()
@@ -79,7 +69,7 @@ namespace CustomAvatar.Utilities
             roomAdjustChanged?.Invoke(roomCenter, roomRotation);
         }
 
-        private void OnFocusWasChanged()
+        private void OnXREvent(XRSystemEventType e) { if(e is XRSystemEventType.ControllersDidChangeReference or XRSystemEventType.ControllersDidDisconnect) OnControllersChanged(); else OnFocusWasChanged(); } private void OnFocusWasChanged()
         {
             focusChanged?.Invoke(hasFocus);
         }

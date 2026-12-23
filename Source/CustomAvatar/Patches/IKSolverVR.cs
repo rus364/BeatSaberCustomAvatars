@@ -1,4 +1,4 @@
-﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
 //  Copyright © 2018-2026  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
@@ -56,7 +56,7 @@ namespace CustomAvatar.Patches
                 .ThrowIfInvalid("`maxRootAngle > 180` branch not found")
                 .MatchForward(false, new CodeMatch(OpCodes.Ldc_R4, 0f), new CodeMatch(i => i.Branches(out rootHeadingOffset)))
                 .ThrowIfInvalid("`rootHeadingOffset != 0` branch not found")
-                .MatchForward(false, new CodeMatch(OpCodes.Ldarg_1), new CodeMatch(OpCodes.Ldfld), new CodeMatch(OpCodes.Call, AccessTools.DeclaredMethod(typeof(Quaternion), nameof(Quaternion.Inverse))))
+                .MatchForward(false, new CodeMatch(OpCodes.Ldarg_1), new CodeMatch(OpCodes.Ldfld), new CodeMatch(OpCodes.Call, AccessTools.DeclaredMethod(typeof(Quaternion), nameof(Quaternion.Inverse), new[] { typeof(Quaternion) })))
                 .RemoveLabels(out List<Label> labels)
                 .ThrowIfInvalid("rootHeadingOffset result not found")
                 .Insert(

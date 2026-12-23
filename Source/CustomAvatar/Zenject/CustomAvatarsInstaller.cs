@@ -1,4 +1,4 @@
-﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
 //  Copyright © 2018-2026  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
@@ -99,9 +99,7 @@ namespace CustomAvatar.Zenject
             Container.Bind(typeof(IAffinity)).To<Patches.MirrorRendererSO>().AsSingle();
         }
 
-        protected override void LoadResourcesBeforeInstall(IInstallerRegistry registry, DiContainer container)
-        {
-        }
+        
 
         protected override Task LoadResourcesBeforeInstallAsync(IInstallerRegistry registry, DiContainer container)
         {

@@ -1,4 +1,4 @@
-﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
 //  Copyright © 2018-2026  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
@@ -30,17 +30,17 @@ namespace CustomAvatar.Patches
             _settings = settings;
         }
 
-        [AffinityPatch(typeof(global::MirrorRendererSO), "CreateOrUpdateMirrorCamera")]
+        [AffinityPatch(typeof(global::MirrorRendererSO), "get_reflectLayers")]
         [AffinityPostfix]
-        public void CreateOrUpdateMirrorCamera_Postfix(Camera ____mirrorCamera)
+        public void ReflectLayers_Postfix(ref LayerMask __result)
         {
             if (_settings.showAvatarInMirrors)
             {
-                ____mirrorCamera.cullingMask |= AvatarLayers.kAllLayersMask;
+                __result = __result.value | AvatarLayers.kAllLayersMask;
             }
             else
             {
-                ____mirrorCamera.cullingMask &= ~AvatarLayers.kAllLayersMask;
+                __result = __result.value & ~AvatarLayers.kAllLayersMask;
             }
         }
     }

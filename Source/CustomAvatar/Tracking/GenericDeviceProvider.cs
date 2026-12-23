@@ -1,4 +1,4 @@
-﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
 //  Copyright © 2018-2026  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
@@ -25,21 +25,21 @@ namespace CustomAvatar.Tracking
     {
         private readonly IVRPlatformHelper _platformHelper;
 
-        protected GenericDeviceProvider(IVRPlatformHelper platformHelper)
+        private readonly IXRSystemState _xr; protected GenericDeviceProvider(IVRPlatformHelper platformHelper, IXRSystemState xr)
         {
-            _platformHelper = platformHelper;
+            _xr = xr; _platformHelper = platformHelper;
         }
 
         public event Action devicesChanged;
 
         public void Initialize()
         {
-            _platformHelper.controllersDidChangeReferenceEvent += OnControllersDidChangeReference;
+            _xr.AddListener(OnControllersDidChangeReference, new[] { XRSystemEventType.ControllersDidChangeReference, XRSystemEventType.ControllersDidDisconnect });
         }
 
         public void Dispose()
         {
-            _platformHelper.controllersDidChangeReferenceEvent -= OnControllersDidChangeReference;
+            _xr.RemoveListener(OnControllersDidChangeReference);
         }
 
         public bool TryGetDeviceState(DeviceUse deviceUse, out DeviceState deviceState)
@@ -75,7 +75,7 @@ namespace CustomAvatar.Tracking
             return true;
         }
 
-        private void OnControllersDidChangeReference()
+        private void OnControllersDidChangeReference(XRSystemEventType change)
         {
             devicesChanged?.Invoke();
         }

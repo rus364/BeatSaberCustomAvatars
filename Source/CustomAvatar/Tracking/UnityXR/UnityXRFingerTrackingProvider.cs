@@ -1,4 +1,4 @@
-﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
 //  Copyright © 2018-2026  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
@@ -90,7 +90,7 @@ namespace CustomAvatar.Tracking.UnityXR
                 return;
             }
 
-            NativeArray<XRHandJoint> joints = hand.m_Joints; // later versions of the Hands package make this public
+            
 
             for (int fingerIndex = (int)XRHandFingerID.Thumb; fingerIndex <= (int)XRHandFingerID.Little; ++fingerIndex)
             {
@@ -100,7 +100,7 @@ namespace CustomAvatar.Tracking.UnityXR
 
                 float fingerCurl = 0;
 
-                if (!joints[jointIndexFront].TryGetPose(out Pose parentPose))
+                if (!hand.GetJoint(XRHandJointIDUtility.FromIndex(jointIndexFront)).TryGetPose(out Pose parentPose))
                 {
                     continue;
                 }
@@ -108,7 +108,7 @@ namespace CustomAvatar.Tracking.UnityXR
                 //                                     Skip tip joint ↓
                 for (int jointIndex = jointIndexFront + 1; jointIndex < jointIndexBack; ++jointIndex)
                 {
-                    if (!joints[jointIndex].TryGetPose(out Pose fingerJointPose))
+                    if (!hand.GetJoint(XRHandJointIDUtility.FromIndex(jointIndex)).TryGetPose(out Pose fingerJointPose))
                     {
                         continue;
                     }
